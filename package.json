@@ -1,0 +1,16 @@
+{
+  "name": "collabboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix backend ci && npm --prefix frontend ci",
+    "dev:backend": "cd backend && PORT=5001 npm run dev",
+    "dev:frontend": "cd frontend && VITE_BACKEND_URL=http://localhost:5001 VITE_WS_URL=ws://localhost:5001 npm run dev -- --host 127.0.0.1",
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "test": "npm --prefix backend test",
+    "lint": "npm --prefix frontend run lint",
+    "build": "npm --prefix frontend run build",
+    "verify": "npm run lint && npm run test && npm run build"
+  }
+}
